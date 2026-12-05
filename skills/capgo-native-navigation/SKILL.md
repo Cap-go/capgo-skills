@@ -175,8 +175,13 @@ await NativeNavigation.setTabbar({ ...tabbar, hidden: false, animated: true });
 ```typescript
 await NativeNavigation.setPullToRefresh({ enabled: true });
 NativeNavigation.addListener('pullToRefresh', async () => {
-  await reloadData();
-  await NativeNavigation.endPullToRefresh();
+  try {
+    await reloadData();
+  } catch (err) {
+    showError(err);                       // e.g. offline; tell the user
+  } finally {
+    await NativeNavigation.endPullToRefresh(); // spinner stays until this runs
+  }
 });
 ```
 

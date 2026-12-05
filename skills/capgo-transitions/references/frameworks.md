@@ -52,7 +52,7 @@ JSX typing: importing `@capgo/capacitor-transitions/react` adds `JSX.IntrinsicEl
 
 ## TanStack Router / TanStack Start
 
-Root route wraps `<Outlet />`:
+Root route wraps `<Outlet />`. This client-only (SPA) setup imports at the top level. With TanStack Start SSR or prerendering, the package defines custom elements that extend `HTMLElement` and crashes in Node, so use the browser-only loading pattern from the Next.js section below (dynamic `import()` inside `useEffect`, and `setDirection` imported inside handlers), or run Start in SPA mode.
 
 ```tsx
 import { createRootRoute, Outlet } from '@tanstack/react-router';
