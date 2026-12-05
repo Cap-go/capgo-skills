@@ -157,10 +157,16 @@ Use `none` only on elements that really handle every axis, or users cannot scrol
 The native WebView has no URL bar, but the same code often ships as web/PWA, and `100vh` still covers the area under system bars and ignores the keyboard. Use dynamic units or a flex shell:
 
 ```css
-.app { height: 100dvh; display: flex; flex-direction: column; }
+.app {
+  height: 100vh;   /* fallback: iOS 15.0-15.3 (still supported by Capacitor 8) has no dvh */
+  height: 100dvh;
+  display: flex; flex-direction: column;
+}
 .app-main { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
-.hero { min-height: 100svh; } /* web marketing pages: stable, never overflows */
+.hero { min-height: 100vh; min-height: 100svh; } /* web marketing pages: stable, never overflows */
 ```
+
+`dvh` / `svh` need iOS 15.4+ and Chrome 108+. Keep the `100vh` line first while the app supports older WebViews (Capacitor 8 targets iOS 15.0+); browsers that understand the second declaration override it. An alternative with no unit support issues is `html, body, #app { height: 100%; }`.
 
 Pad headers and tab bars with safe-area insets; the full fallback chain (`--safe-area-inset-*` from SystemBars, then `env()`) lives in `safe-area-handling`.
 
