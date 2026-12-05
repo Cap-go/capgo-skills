@@ -62,7 +62,7 @@
     {
       "name": "skill-authoring",
       "source": "./plugins/skill-authoring",
-      "description": "Skill authoring workflow for creating and validating new agent skills."
+      "description": "Skill authoring workflow for creating and validating agent skills, and auditing agent instructions with blinded ablation evals."
     }
   ]
 }

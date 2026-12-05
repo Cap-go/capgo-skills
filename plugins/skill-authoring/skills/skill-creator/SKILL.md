@@ -20,6 +20,7 @@ Do not use when:
 
 - The user is writing app docs, a README, a changelog, or marketing copy.
 - The user is editing library or plugin source that is not a skill.
+- The user wants to audit or prune a whole repo's agent instructions and measure which text helps: `agent-context-audit`.
 
 ## Reference Index
 

@@ -1,7 +1,7 @@
 {
   "name": "skill-authoring",
-  "version": "1.0.0",
-  "description": "Skill authoring workflow for creating and validating new agent skills.",
+  "version": "1.1.0",
+  "description": "Skill authoring workflow for creating and validating agent skills, and auditing agent instructions with blinded ablation evals.",
   "author": {
     "name": "Capgo",
     "email": "support@capgo.app"
@@ -13,12 +13,13 @@
     "skills",
     "authoring",
     "validation",
-    "agents"
+    "agents",
+    "context-audit"
   ],
   "interface": {
     "displayName": "Skill Authoring",
     "shortDescription": "Capacitor development skills",
-    "longDescription": "Skill authoring workflow for creating and validating new agent skills.",
+    "longDescription": "Skill authoring workflow for creating and validating agent skills, and auditing agent instructions with blinded ablation evals.",
     "developerName": "Capgo",
     "category": "Developer Tools",
     "capabilities": [],

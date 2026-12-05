@@ -1,7 +1,7 @@
 {
   "name": "skill-authoring",
-  "description": "Skill authoring workflow for creating and validating new agent skills.",
-  "version": "1.0.0",
+  "description": "Skill authoring workflow for creating and validating agent skills, and auditing agent instructions with blinded ablation evals.",
+  "version": "1.1.0",
   "author": {
     "name": "Capgo",
     "email": "support@capgo.app"
@@ -13,7 +13,8 @@
     "skills",
     "authoring",
     "validation",
-    "agents"
+    "agents",
+    "context-audit"
   ],
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/Cap-go/capgo-skills#readme",

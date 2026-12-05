@@ -217,6 +217,7 @@ See [OpenAI submission instructions](https://developers.openai.com/plugins/deplo
 | Skill | Description |
 |-------|-------------|
 | [skill-creator](./skills/skill-creator) | Create and validate new skills with progressive disclosure |
+| [agent-context-audit](./skills/agent-context-audit) | Replace agent instructions with lints/tests, then prove what text earns its context with a blinded ablation eval |
 
 ### Upgrades
 
@@ -292,6 +293,7 @@ Skills activate automatically when agents detect relevant tasks:
 ### Authoring
 - "Create a new skill" → skill-creator
 - "Validate a skill" → skill-creator
+- "Which instructions/skills actually help?" → agent-context-audit
 
 ### Upgrades
 - "Upgrade a Capacitor app" → capacitor-app-upgrades
