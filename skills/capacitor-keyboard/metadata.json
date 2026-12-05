@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "organization": "Capgo",
   "date": "October 2026",
   "abstract": "Fix on-screen keyboard behavior in Capacitor apps with @capacitor/keyboard: iOS resize modes, keyboard height events, accessory bar, autoBackdropColor, iOS 26 fixes, and Android edge-to-edge/SystemBars interaction.",

@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "organization": "Capgo",
   "date": "October 2026",
   "abstract": "Accessibility for Capacitor apps: WebView-specific gaps (Dynamic Type, Android font scale, zoom, SPA announcements, native views under the WebView), @capacitor/screen-reader and @capacitor/text-zoom, native plugin view accessibility, device and automated testing commands, WCAG 2.2 checklist.",

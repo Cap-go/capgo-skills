@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "organization": "Capgo",
   "date": "December 2026",
-  "abstract": "Make a Capacitor app feel installed instead of a website in a WebView: hover gated by capability queries, no tap highlight, 16px inputs instead of disabling zoom, press feedback on :active/pointerdown, overscroll-behavior and ios.scrollEnabled for app shells, no long-press selection or link previews, touch-action for gestures, dvh layouts, SystemBars and backgroundColor instead of theme-color, and real-device testing with live reload. Adapted from Emil Kowalski's MIT-licensed mobile-native skill.",
+  "abstract": "Make a Capacitor app feel installed instead of a website in a WebView: hover gated by capability queries, no tap highlight, 16px inputs to stop input zoom, page zoom kept off while system text size (Dynamic Type, Android font scale) is honored, press feedback on :active with actions on click, overscroll-behavior and ios.scrollEnabled for app shells, no long-press selection or link previews, touch-action for gestures, dvh layouts, SystemBars and backgroundColor instead of theme-color, and real-device testing with live reload. Adapted from Emil Kowalski's MIT-licensed mobile-native skill.",
   "triggers": [
     "feels like a website",
     "native feel",

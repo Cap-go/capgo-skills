@@ -105,7 +105,7 @@ Then run the Tailwind v4 upgrade (`npx @tailwindcss/upgrade`) if Tailwind itself
 
 - With Ionic in the same app, use `KonstaProvider` (not `App`) and pick one owner for safe areas (Ionic's `--ion-safe-area-*` or Konsta's `safe-areas`), not both.
 - Dark mode in Konsta v5 is class-based (`@custom-variant dark (&:where(.dark, .dark *))` in its CSS): toggle `dark` on `<html>`, set `App dark`, and match native bars with `SystemBars.setStyle`.
-- Konsta's own docs show `user-scalable=no, maximum-scale=1`; prefer allowing zoom for accessibility and fix iOS input zoom with 16px inputs instead.
+- Konsta's own docs show `user-scalable=no, maximum-scale=1`. Page zoom off is fine in the native app, but it does not fix iOS input zoom: use 16px inputs. For accessibility, let text follow the system size (`rem`, Dynamic Type, Android font scale) rather than enabling pinch zoom.
 - Modals/side panels that are not full-screen need `no-safe-areas` (or `no-safe-areas-top` etc.) to avoid extra padding.
 - Konsta is UI only: no router, no page transitions. Pair with React Router / Vue Router / SvelteKit and handle Android back button with `@capacitor/app` `backButton`.
 

@@ -24,13 +24,13 @@ Do not use:
 - Inputs hidden by the keyboard, accessory bar, resize modes: `capacitor-keyboard`
 - Tailwind install / v4 config: `tailwind-capacitor`
 - Jank, long tasks, bundle size: `capacitor-performance`
-- Screen readers, Dynamic Type, zoom for low vision: `capacitor-accessibility`
+- Screen readers, contrast, focus order, full Dynamic Type audits: `capacitor-accessibility`
 
 ## Hard Rules
 
 1. **Every fix ships with its reason.** Apply a rule where its reason applies. `user-select: none` on a button is correct; on body text it is a defect.
 2. **Capability queries, not device sniffing.** Use `(hover: hover)`, `(pointer: fine)`, `env()`, `dvh`. Do not branch on user agent or screen width to guess touch. `Capacitor.getPlatform()` is for native API differences, not for hiding hover styles. iPads with trackpads and Android with a mouse exist.
-3. **Never disable zoom to fix input zoom.** Do not add `user-scalable=no` or `maximum-scale=1`. Fix the input font size, which is the cause. Leave the `zoomEnabled` config decision to `capacitor-accessibility`.
+3. **Page zoom stays off; text scales instead.** Pinch-zooming the whole screen is a website tell, and native apps do not do it. Keep Capacitor's default `zoomEnabled: false` and never turn it on. Accessibility comes from honoring the system text size: iOS Dynamic Type and Android font scale (section 3). Input zoom is caused by inputs under 16px, so fix the font size; a viewport `maximum-scale` hack is not the fix.
 4. **Config before JavaScript.** If CSS, a meta tag, or a `capacitor.config` key does it, do not write a `touchmove` listener or a `useIsTouch()` hook.
 5. **Verify on a real device before calling it fixed.** Desktop device emulation reproduces none of these bugs. If you cannot run on hardware, say which fixes you verified from code and which need a phone.
 
@@ -82,6 +82,13 @@ input, textarea, select { font-size: 16px; }
 /* or only for touch if desktop needs smaller text */
 @media (pointer: coarse) { input, textarea, select { font-size: 16px; } }
 ```
+
+**Larger text, not page zoom.** Users who need bigger content set it in the OS, so the app must follow that setting:
+
+- Size text in `rem`/`em`, never fixed `px` on body copy, and let containers grow (no fixed heights or `line-clamp` on key text).
+- iOS: WKWebView ignores Dynamic Type by default. Either set `html { font: -apple-system-body; }` and size the rest in `rem`, or read `TextZoom.getPreferred()` from `@capacitor/text-zoom` and apply it with `TextZoom.set()` on launch and `resume`. Pick one, or text scales twice.
+- Android: the WebView follows the system font scale automatically; make sure layouts reflow at 200%.
+- Test with `xcrun simctl ui booted content_size accessibility-extra-extra-extra-large` and `adb shell settings put system font_scale 2.0`. Details live in `capacitor-accessibility`.
 
 Also set the right keyboard: `inputmode="numeric"` for codes, `inputmode="decimal"` for amounts, `type="email"` / `type="tel"`, `autocapitalize="none"` and `autocorrect="off"` for usernames and codes, `enterkeyhint="send" | "search" | "done"`, and `autocomplete="one-time-code"` for SMS codes. Keyboard overlap itself belongs to `capacitor-keyboard`.
 
@@ -231,7 +238,9 @@ Drop `overscroll-behavior: none` if the app is a scrolling document where bounce
 
 | Never | Instead |
 |-------|---------|
-| `user-scalable=no` / `maximum-scale=1` to stop input zoom | 16px inputs |
+| `maximum-scale=1` as the fix for input zoom | 16px inputs |
+| `zoomEnabled: true` or pinch zoom as the accessibility answer | Honor system text size (Dynamic Type, Android font scale) |
+| Fixed `px` body text and fixed-height text boxes | `rem` sizes and layouts that reflow at 200% text |
 | Ungated `:hover` | `@media (hover: hover) and (pointer: fine)` |
 | Press feedback on `click` only | `:active` / reversible `pointerdown` styling; the action stays on `click` |
 | `touchmove` + `preventDefault()` against bounce | `overscroll-behavior`, `ios.scrollEnabled: false` |
@@ -251,7 +260,7 @@ Once the website tells are gone, polish is about design and state handling: hier
 
 ## Workflow
 
-1. Inspect `index.html` viewport meta, global CSS, `capacitor.config.*` (`ios.scrollEnabled`, `ios.allowsLinkPreview`, `backgroundColor`, `zoomEnabled`, `server.url`), the UI framework (Ionic and Konsta already handle some of this), and Tailwind version.
+1. Inspect `index.html` viewport meta, global CSS, `capacitor.config.*` (`ios.scrollEnabled`, `ios.allowsLinkPreview`, `backgroundColor`, `zoomEnabled` must stay unset or `false`, `server.url`), the UI framework (Ionic and Konsta already handle some of this), and Tailwind version.
 2. Match the user's symptom in the table; otherwise audit against the Baseline and Never Ship lists:
 
 ```bash
