@@ -63,7 +63,8 @@ Completion: CI is green, each deleted rule maps to a check or to "restated", and
    - **A: full**: all current instructions, skills and docs
    - **B: domain-only**: root instructions plus the domain docs or skills relevant to the task
    - **C: minimal**: minimal root instructions only, with no skills or extra docs
-4. **Replicates:** 3 per condition per task, each in a fresh worktree or container and a new agent session. Randomize the run order.
+4. **Replicates:** 3 per condition per task, each in a fresh, history-free checkout and a new agent session. Randomize the run order.
+5. **Isolate history.** A `git worktree` or a normal clone shares refs and objects with the source, so `git log` can reveal the merged solution. Build each condition from an exported tree (`git archive <commit> | tar -x` into an empty directory, then `git init` and one commit), or a clone with every ref past the parent commit deleted and the objects garbage-collected. Record in the pre-registration whether the agent may run `git`, and confirm that `git log --all` in the checkout shows no later commits.
 
 ### Run
 
@@ -95,7 +96,8 @@ Produce the scorecard (format in [references/templates.md](references/templates.
 - cases where extra text hurt (lower score, wrong rule applied, more tokens for the same score) or helped (name the claim that made the difference)
 
 Then:
-- Delete everything that fails the pre-registered rule, along with never-opened files that the rule does not protect.
+- Delete everything that fails the pre-registered rule.
+- Before deleting never-opened files, define the protected set: any text injected into the surviving condition's context (system prompt, rules, skill index, auto-loaded files) is protected even if never opened, because removing it was not measured. Delete a never-opened file only if it was absent from the surviving condition's context or failed in its own ablated condition.
 - Convert each recurring failure mode seen in transcripts into a test or lint, not new prose.
 - Commit the scorecard, the pre-registration and the inventory under `audit/`, so the next audit has a baseline.
 
@@ -110,9 +112,10 @@ Then:
 
 ## Verification
 
-- Every deleted claim maps to "restated" or to a check that fails on a committed violation.
+- Every deleted claim maps to one of: "restated" (Phase 1), a check that fails on a committed violation (enforceable claims), or the recorded prune verdict (judgment claims).
 - The pre-registration commit predates the first eval run.
 - Each condition's commit differs from the base only in instruction, skill or doc files (`git diff --stat` shows nothing else).
+- `git log --all` in every run checkout shows no commit after the task's parent.
 - The judge inputs contain no condition labels, SHAs or branch names (grep the judge prompts).
 - CI passes on the final pruned tree.
 

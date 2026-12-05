@@ -35,6 +35,9 @@ Drop the larger text set unless its median beats the smaller set by >= 2 points 
 Comparisons: A vs B, then the survivor vs C.
 Ties or missing data: drop the larger set.
 
+## Isolation
+Checkouts: history-free export per condition (no refs past the parent commit). Agent git access: <allowed / blocked>. Check: `git log --all` shows only the snapshot commit.
+
 ## Leak policy
 A replicate is contaminated if <criteria>. Contaminated replicates are re-run, not discarded silently.
 ```
@@ -44,7 +47,7 @@ A replicate is contaminated if <criteria>. Contaminated replicates are re-run, n
 ```markdown
 | File | Bytes | Claim | Class | Target check / action |
 |---|---|---|---|---|
-| AGENTS.md | 4120 | "Use bun, not npm" | Enforceable | CI: fail if package-lock.json exists |
+| AGENTS.md | 4120 | "Do not commit package-lock.json" | Enforceable | CI: fail if package-lock.json is tracked |
 | AGENTS.md | 4120 | "Prefer small PRs" | Judgment | Keep (one line) |
 | docs/arch.md | 9800 | "Service X calls Y" | Restates code | Delete |
 ```
