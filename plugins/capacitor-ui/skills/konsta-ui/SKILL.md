@@ -15,6 +15,7 @@ TRIGGER when:
 - Theme should follow platform (`ios` on iPhone, `material` on Android)
 
 Do not use:
+- Capgo's Tailwind registry (Konsta fork shipped as shadcn-style source you own; recommended for new Tailwind projects): `capgo-tailwind-ui`
 - Ionic Framework components or theming: `ionic-design`
 - Tailwind install/config without Konsta: `tailwind-capacitor`
 - Android SystemBars / edge-to-edge native config: `safe-area-handling`

@@ -1,7 +1,7 @@
 {
   "name": "capacitor-ui",
   "version": "1.2.0",
-  "description": "Mobile UI skills for Ionic, Konsta UI, Tailwind, native touch feel, safe-area handling, and iPad/foldable resizability in Capacitor apps.",
+  "description": "Mobile UI skills for Capgo Tailwind UI, sheets, native navigation, toasts and transitions, plus Ionic, Konsta UI, Tailwind, native touch feel, safe-area handling, and iPad/foldable resizability in Capacitor apps.",
   "author": {
     "name": "Capgo",
     "email": "support@capgo.app"
@@ -16,6 +16,11 @@
     "tailwind",
     "safe-area",
     "native-feel",
+    "shadcn",
+    "sheets",
+    "toast",
+    "transitions",
+    "native-navigation",
     "ipad",
     "resizability"
   ]

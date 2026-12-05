@@ -168,6 +168,11 @@ Capgo deep references (recent API changes):
 | App Attest / Play Integrity | `@capgo/capacitor-app-attest` |
 | OTA live updates | `@capgo/capacitor-updater` (setup: `capgo-live-updates`) |
 | Dev live reload | `@capgo/capacitor-live-reload` |
+| Native navbar / tab bar (Liquid Glass) | `@capgo/capacitor-native-navigation` (guide: `capgo-native-navigation`) |
+| Bottom sheets, drawers, dialogs | `@capgo/capacitor-sheets` (guide: `capgo-sheets`) |
+| Pretty in-app toasts | `@capgo/capacitor-pretty-toast` (guide: `capgo-pretty-toast`) |
+| Page transitions, swipe-back | `@capgo/capacitor-transitions` (guide: `capgo-transitions`) |
+| Tailwind UI components | Capgo registry `Cap-go/tailwind-capacitor` (guide: `capgo-tailwind-ui`) |
 
 Traps:
 
