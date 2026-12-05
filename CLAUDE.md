@@ -146,6 +146,9 @@ Use when the app must adapt to iPad multitasking, Stage Manager, foldable iPhone
 ### capacitor-ios-security-hardening
 Use when auditing or enabling Xcode security build settings, static analysis, and Enhanced Security for the iOS app and native plugin code.
 
+### agent-context-audit
+Use when agent instructions (AGENTS.md, skills, Cursor rules, spec docs) need pruning. Converts enforceable rules into lints/tests and runs a pre-registered blinded ablation eval to keep only text that measurably helps.
+
 ## Repository Layout
 
 - Canonical skills live in `skills/<name>/`.

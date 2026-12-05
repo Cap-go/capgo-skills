@@ -1,7 +1,7 @@
 {
   "name": "@capgo/capgo-skills",
   "version": "1.2.1",
-  "description": "61 agent skills for Capacitor mobile development",
+  "description": "62 agent skills for Capacitor mobile development",
   "keywords": [
     "capacitor",
     "tanstack-intent",
@@ -86,6 +86,7 @@
     "ionic-appflow-migration",
     "capawesome-live-update-migration",
     "skill-creator",
+    "agent-context-audit",
     "sqlite-to-fast-sql",
     "ionic-enterprise-sdk-migration"
   ],
