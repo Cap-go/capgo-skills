@@ -1,7 +1,7 @@
 {
   "name": "@capgo/capgo-skills",
   "version": "1.2.1",
-  "description": "55 agent skills for Capacitor mobile development",
+  "description": "56 agent skills for Capacitor mobile development",
   "keywords": [
     "capacitor",
     "tanstack-intent",
@@ -48,6 +48,7 @@
     "konsta-ui",
     "tailwind-capacitor",
     "safe-area-handling",
+    "capacitor-native-feel",
     "capacitor-ios-resizability",
     "capacitor-splash-screen",
     "capacitor-push-notifications",

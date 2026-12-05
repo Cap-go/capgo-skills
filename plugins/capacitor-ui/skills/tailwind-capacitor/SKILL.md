@@ -20,6 +20,7 @@ Do not use:
 - SystemBars / Android edge-to-edge / status bar plugin: `safe-area-handling`
 - Inputs hidden by keyboard: `capacitor-keyboard`
 - Adding Capacitor to a framework: `framework-to-capacitor`
+- Tap highlight, input zoom, overscroll bounce, long-press selection (framework-agnostic): `capacitor-native-feel`
 
 ## Version facts (October 2026)
 

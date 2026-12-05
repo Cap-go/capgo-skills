@@ -19,6 +19,7 @@ Do not use:
 - Tailwind install/config without Konsta: `tailwind-capacitor`
 - Android SystemBars / edge-to-edge native config: `safe-area-handling`
 - Keyboard overlap in forms: `capacitor-keyboard`
+- Tap flash, input zoom, page bounce, long-press selection outside Konsta components: `capacitor-native-feel`
 
 ## Versions (October 2026)
 

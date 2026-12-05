@@ -168,6 +168,7 @@ See [OpenAI submission instructions](https://developers.openai.com/plugins/deplo
 | [konsta-ui](./skills/konsta-ui) | Konsta UI for Tailwind |
 | [tailwind-capacitor](./skills/tailwind-capacitor) | Tailwind CSS for mobile |
 | [safe-area-handling](./skills/safe-area-handling) | Notch, Dynamic Island, home indicator |
+| [capacitor-native-feel](./skills/capacitor-native-feel) | Remove the "website in a WebView" tells: sticky hover, tap flash, input zoom, bounce, long-press |
 | [capacitor-splash-screen](./skills/capacitor-splash-screen) | Splash screen configuration |
 | [capacitor-ios-resizability](./skills/capacitor-ios-resizability) | iPad multitasking, Stage Manager, foldable iPhone, multiple windows |
 

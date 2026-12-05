@@ -77,6 +77,14 @@ Use when users style with Tailwind. Covers:
 - Touch-friendly design
 - Dark mode
 
+### capacitor-native-feel
+Use when a Capacitor app feels like a website on the phone. Covers:
+- Sticky hover, tap highlight, laggy press feedback
+- Input zoom, long-press selection, link previews
+- Overscroll bounce (`overscroll-behavior`, `ios.scrollEnabled`)
+- `touch-action` for carousels and sheets
+- Status bar icons and WebView background color
+
 ### safe-area-handling
 Use when users have layout issues on modern devices. Covers:
 - CSS env() variables

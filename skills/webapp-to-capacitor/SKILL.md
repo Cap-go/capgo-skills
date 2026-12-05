@@ -79,6 +79,7 @@ npm run build && npx cap sync
 ### 4. Native-feeling UX (the 4.2 defence)
 
 - Safe areas and Android edge-to-edge -> `safe-area-handling`.
+- Website tells (tap flash, sticky hover, input zoom, page bounce, long-press selection, link previews) -> `capacitor-native-feel`.
 - Keyboard covering inputs -> `capacitor-keyboard`.
 - Splash, icon, launch states -> `capacitor-splash-screen`.
 - Platform navigation: tab bars/stacks, Android hardware back button (`App.addListener('backButton', ...)`), swipe-back on iOS, no hover-only controls, 44pt/48dp touch targets.
