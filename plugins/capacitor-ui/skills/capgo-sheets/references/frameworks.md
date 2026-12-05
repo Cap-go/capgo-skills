@@ -20,6 +20,10 @@ Rules for every framework:
 
 Types re-exported by every adapter: `SheetOptions`, `SheetPresentedChangeEvent`, `SheetActiveDetentChangeEvent`, `SheetTravelEvent`, `SheetSafeAreaEdge`, `SheetSafeAreaMode`, `SheetContainerOffset`, `SheetInsetValue`. React also exports `Track` and `Placement`; Svelte exports `SheetActionOptions`. Element classes such as `CapSheet` come from the root package.
 
+## Server rendering and static export (Next.js, Nuxt, SvelteKit, Angular SSR)
+
+The package defines custom elements (`class ... extends HTMLElement`), so importing it in Node throws `ReferenceError: HTMLElement is not defined` during prerender or SSR. `'use client'` does not prevent prerendering. Import it only in the browser: a dynamic `import('@capgo/capacitor-sheets')` inside `useEffect` / `onMounted` / `onMount`, or turn SSR off for the app (Nuxt `ssr: false`, SvelteKit `export const ssr = false`). Capacitor apps ship a static bundle, so SSR adds nothing in the native shell.
+
 ## React (>= 18)
 
 `@capgo/capacitor-sheets/react` exports `setupSheet`, `presentSheet(id)`, `dismissSheet(id)` and augments `JSX.IntrinsicElements` (global, `react`, `react/jsx-runtime`) with typed attributes for every `cap-*` tag.
