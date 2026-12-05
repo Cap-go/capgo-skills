@@ -75,27 +75,48 @@ setDirection('root');    navigate({ to: '/' });
 
 ## Next.js (App Router, static export)
 
-`next.config.js`: `output: 'export'`, `images: { unoptimized: true }`. Root layout is a client component:
+`next.config.js`: `output: 'export'`, `images: { unoptimized: true }`.
+
+Static export still prerenders every page in Node, and `'use client'` does not stop that. The package defines custom elements (`class ... extends HTMLElement`), so a top-level import throws `ReferenceError: HTMLElement is not defined` during the build. A `typeof window` guard after the import is too late. Load the package only in the browser:
 
 ```tsx
+// app/transition-shell.tsx
 'use client';
-import { initTransitions, setupRouterOutlet } from '@capgo/capacitor-transitions/react';
-import '@capgo/capacitor-transitions';
+import { useEffect, useRef } from 'react';
 
-if (typeof window !== 'undefined') initTransitions({ platform: 'auto' });
+export default function TransitionShell({ children }: { children: React.ReactNode }) {
+  const outletRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      await import('@capgo/capacitor-transitions');                 // registers cap-* elements
+      const { initTransitions, setupRouterOutlet } = await import('@capgo/capacitor-transitions/react');
+      if (cancelled || !outletRef.current) return;
+      initTransitions({ platform: 'auto' });
+      setupRouterOutlet(outletRef.current, { platform: 'auto' });
+    })();
+    return () => { cancelled = true; };
+  }, []);
+  return <cap-router-outlet ref={outletRef}>{children}</cap-router-outlet>;
+}
+```
+
+```tsx
+// app/layout.tsx (server component)
+import TransitionShell from './transition-shell';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const outletRef = useRef<HTMLElement>(null);
-  useEffect(() => { if (outletRef.current) setupRouterOutlet(outletRef.current, { platform: 'auto' }); }, []);
   return (
     <html lang="en"><body>
-      <cap-router-outlet ref={outletRef}>{children}</cap-router-outlet>
+      <TransitionShell>{children}</TransitionShell>
     </body></html>
   );
 }
 ```
 
-Pages are `'use client'` and use `useRouter()` from `next/navigation`: `setDirection('forward'); router.push(...)`. Next.js may wrap `children` in its own layout/boundary elements, so confirm in DevTools that each route's `cap-page` (or its wrapper) is what gets added/removed under the outlet.
+Before upgrading the element, `<cap-router-outlet>` renders as an unknown element, so the prerendered HTML still shows the page.
+
+Pages are `'use client'` and use `useRouter()` from `next/navigation`. Load the direction helper inside the handler, not at module top level: `const { setDirection } = await import('@capgo/capacitor-transitions/react'); setDirection('forward'); router.push(...)`. Next.js may wrap `children` in its own layout/boundary elements, so confirm in DevTools that each route's `cap-page` (or its wrapper) is what gets added/removed under the outlet. The same browser-only rule applies to Nuxt and SvelteKit; their sections below turn SSR off.
 
 ## Vue 3 + Vue Router
 
@@ -168,7 +189,14 @@ Without URL changes the outlet cannot infer direction, so always set it. The Sve
 
 ## SvelteKit
 
-`svelte.config.js` uses `@sveltejs/adapter-static` with `fallback: 'index.html'`. `src/routes/+layout.svelte`:
+`svelte.config.js` uses `@sveltejs/adapter-static` with `fallback: 'index.html'`. Turn off server rendering so the package is never imported in Node during the build (it defines custom elements that extend `HTMLElement`):
+
+```ts
+// src/routes/+layout.ts
+export const ssr = false;
+```
+
+`src/routes/+layout.svelte`:
 
 ```svelte
 <script lang="ts">

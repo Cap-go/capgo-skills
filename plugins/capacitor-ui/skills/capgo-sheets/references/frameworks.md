@@ -48,7 +48,7 @@ export function RouteSheet() {
         <cap-sheet-portal>
           <cap-sheet-view>
             <cap-sheet-backdrop />
-            <cap-sheet-content className="sheet">
+            <cap-sheet-content class="sheet">
               <cap-sheet-handle />
               <cap-sheet-title>Route</cap-sheet-title>
               <p>Detent {detent}</p>
@@ -62,7 +62,7 @@ export function RouteSheet() {
 }
 ```
 
-- Use `className` on the elements (as the repo examples do) and `for="<id>"` on triggers.
+- Use `class`, not `className`, on `cap-*` elements. React 18 passes custom-element props through as attributes, so `className` renders a useless `classname` attribute. `class` works in React 18 and 19. Use `for="<id>"` on triggers.
 - Pass boolean attributes as strings (`swipe-dismissal="false"`) or through `setupSheet`; the official example converts booleans with `String(value)` for this reason.
 - Outlet animations: set `travelAnimation` as a property in an effect, e.g. `Object.assign(outletRef.current, { travelAnimation: {...} })`.
 
