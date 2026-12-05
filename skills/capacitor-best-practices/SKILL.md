@@ -82,6 +82,7 @@ Only load a reference when its topic is in play.
 | [references/plugins.md](references/plugins.md) | Plugin install/sync, availability checks, permissions, error codes, web fallbacks, lazy loading, mocking |
 | [references/native-projects.md](references/native-projects.md) | iOS SPM vs CocoaPods, UIScene, deployment targets; Android `variables.gradle`, R8, Capacitor 9 Gradle changes |
 | [references/release-checklist.md](references/release-checklist.md) | Preparing a release build or reviewing release readiness |
+| [references/engineering-vocabulary.md](references/engineering-vocabulary.md) | Writing or reviewing retries, offline queues, purchases, plugin wrappers, tests, or rollouts; naming the property you need (idempotent, seam, blast radius, backoff with jitter) |
 
 ## Verification
 

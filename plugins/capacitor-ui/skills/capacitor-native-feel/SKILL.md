@@ -245,6 +245,10 @@ Drop `overscroll-behavior: none` if the app is a scrolling document where bounce
 | Shipping with `server.url` left in config | Remove it before release builds |
 | "Fixed" based on desktop emulation | Real device via live reload |
 
+## Beyond the platform layer
+
+Once the website tells are gone, polish is about design and state handling: hierarchy, spacing, empty and loading states, optimistic UI, haptics, and forgiving input. Load [references/ui-polish-vocabulary.md](references/ui-polish-vocabulary.md) when the user asks to make a screen look or feel better, or when reviewing UI quality. It lists precise terms to use instead of vague requests, each with its Capacitor angle.
+
 ## Workflow
 
 1. Inspect `index.html` viewport meta, global CSS, `capacitor.config.*` (`ios.scrollEnabled`, `ios.allowsLinkPreview`, `backgroundColor`, `zoomEnabled`, `server.url`), the UI framework (Ionic and Konsta already handle some of this), and Tailwind version.
