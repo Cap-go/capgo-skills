@@ -83,8 +83,13 @@ finishZoomTransition(target?, options?: Omit<FinishOptions, 'direction' | 'targe
 const card = document.querySelector('[data-photo-card]');
 if (card) {
   const t = await beginZoomTransition(card, { cornerRadius: 18 });
-  await router.push('/photo/42');
-  await finishZoomTransition(document.querySelector('[data-photo-hero]') ?? undefined, { id: t.id, cornerRadius: 18 });
+  try {
+    await router.push('/photo/42');
+  } finally {
+    // Always finish: the live WebView stays nearly transparent until this runs.
+    // If navigation rejected, the hero is absent and the zoom lands without a target rect.
+    await finishZoomTransition(document.querySelector('[data-photo-hero]') ?? undefined, { id: t.id, cornerRadius: 18 });
+  }
 }
 ```
 
