@@ -147,7 +147,12 @@ function deleteItem(item: Item) {
 }
 
 function undoDelete(item: Item) {
-  clearTimeout(pending.get(item.id));
+  const timer = pending.get(item.id);
+  if (timer === undefined) {                              // already committed
+    toast.info('Already deleted');
+    return;
+  }
+  clearTimeout(timer);
   pending.delete(item.id);
   restoreToList(item);
 }
@@ -164,7 +169,7 @@ function flushPendingDeletes() {
 }
 ```
 
-The timer, not the toast, decides when the delete commits. Undo only works while the toast is visible, so show it with `force: true` (otherwise it can surface after the commit) and keep its `duration` no longer than the commit delay. Call `flushPendingDeletes()` before `dismissAll()` and on `App` `pause`.
+The timer, not the toast, decides when the delete commits. Undo only works while the toast is visible, so show it with `force: true` (otherwise it can surface after the commit) and keep its `duration` no longer than the commit delay. Holding the toast (or hovering on web) pauses its timer, so the toast can outlive the commit: `undoDelete` must check that the delete is still pending and refuse Undo otherwise, or call a server-side restore. Call `flushPendingDeletes()` before `dismissAll()` and on `App` `pause`.
 
 ### Interrupt the queue
 
