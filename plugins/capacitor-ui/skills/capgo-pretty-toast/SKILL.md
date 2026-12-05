@@ -129,22 +129,42 @@ try {
 
 ### Optimistic UI with undo
 
+Track the pending action in app state, not in toast callbacks. A toast can wait in the queue, and `dismissAll()` drops queued toasts without calling `onHide`, so a commit tied to the toast can silently never run.
+
 ```ts
+const pending = new Map<string, ReturnType<typeof setTimeout>>();
+
 function deleteItem(item: Item) {
-  removeFromList(item);                    // optimistic
-  let undone = false;
+  removeFromList(item);                                   // optimistic
+  pending.set(item.id, setTimeout(() => commitDelete(item.id), 5000));
   toast.show({
     title: 'Deleted',
     message: item.name,
     icon: 'trash.fill',
     duration: 5000,
-    action: { label: 'Undo', onPress: () => { undone = true; restoreToList(item); } },
-    onHide: () => { if (!undone) void api.delete(item.id); },
-  });
+    action: { label: 'Undo', onPress: () => undoDelete(item) },
+  }, { force: true });                                    // show now, not after the queue
+}
+
+function undoDelete(item: Item) {
+  clearTimeout(pending.get(item.id));
+  pending.delete(item.id);
+  restoreToList(item);
+}
+
+function commitDelete(id: string) {
+  clearTimeout(pending.get(id));
+  pending.delete(id);
+  void api.delete(id);                                    // make it idempotent
+}
+
+// Before dismissAll() on navigation or app pause, commit what is still pending.
+function flushPendingDeletes() {
+  for (const id of [...pending.keys()]) commitDelete(id);
 }
 ```
 
-Commit in `onHide`, not `onAutoDismiss`: swipe, tap, `dismiss()`, `dismissAll()`, or a `force` toast also end the toast and only `onHide` fires for all of them.
+The timer, not the toast, decides when the delete commits. Undo only works while the toast is visible, so show it with `force: true` (otherwise it can surface after the commit) and keep its `duration` no longer than the commit delay. Call `flushPendingDeletes()` before `dismissAll()` and on `App` `pause`.
 
 ### Interrupt the queue
 
