@@ -41,7 +41,7 @@ Do not use:
 | Hover state stuck after tap | Gate `:hover` in `@media (hover: hover) and (pointer: fine)` (section 1) |
 | Gray/blue flash on tap | `-webkit-tap-highlight-color: transparent` + an `:active` state (2) |
 | Page zooms into an input | Input font size of at least 16px (3) |
-| Tap feels laggy | `:active` / `pointerdown` feedback + `touch-action: manipulation` (4) |
+| Tap feels laggy | `:active` press feedback + `touch-action: manipulation` (4) |
 | Whole page bounces or stretches | `overscroll-behavior` on root and scrollers; `ios.scrollEnabled: false` for app shells (5) |
 | Long-press selects label or opens link preview | `user-select: none` on controls; `ios.allowsLinkPreview: false` (6) |
 | Carousel / drag scrolls the page | `touch-action: pan-y` / `none` on the gesture surface, or scroll-snap (7) |
@@ -90,7 +90,7 @@ Also set the right keyboard: `inputmode="numeric"` for codes, `inputmode="decima
 Two causes stack:
 
 - **Click delay.** `touch-action: manipulation` tells the WebView the element never double-tap-zooms, so `click` fires immediately.
-- **Feedback on release.** Native controls react when the finger lands. Style `:active`; if JavaScript must react, use `pointerdown`, not `click`.
+- **Feedback on release.** Native controls react when the finger lands. Show the pressed state on `:active` (or a reversible `pointerdown` style that clears on `pointerup` / `pointercancel`). Keep the action itself on `click`: it lets users cancel by dragging off the control, and it also fires for keyboard and assistive-technology activation.
 
 ```css
 button, a, [role="button"], .tappable { touch-action: manipulation; }
@@ -191,7 +191,7 @@ Keep per-scheme `theme-color` tags for the web/PWA build:
 Sticky hover, tap highlight, input zoom, overscroll, safe areas, link previews, and the keyboard are hardware behaviors. Device emulation shows none of them.
 
 1. Run the dev server on the LAN: `npx vite --host` (or the framework's equivalent `0.0.0.0` flag).
-2. Load it in the native shell: Capacitor 9 `npx cap run ios --url http://<LAN-IP>:5173` (Android adds `--forwardPorts 5173:5173` with USB). On older Capacitor, set `server.url` temporarily in `capacitor.config` and remove it before any release build.
+2. Load it in the native shell: Capacitor 9 `npx cap run ios --url http://<LAN-IP>:5173` (Android adds `--forwardPorts 5173:5173` with USB). On older Capacitor, set `server.url` temporarily in `capacitor.config`. Android blocks cleartext traffic by default, so an `http://` dev URL also needs `server.cleartext: true`. Remove both before any release build.
 3. Inspect: iOS Safari > Develop > device (release builds need `ios.webContentsDebuggingEnabled`); Android `chrome://inspect`. Device logs: `ios-android-logs`.
 4. Test an older, slower phone too, with the keyboard open, in landscape once, and on Android in both gesture and 3-button navigation.
 
@@ -233,7 +233,7 @@ Drop `overscroll-behavior: none` if the app is a scrolling document where bounce
 |-------|---------|
 | `user-scalable=no` / `maximum-scale=1` to stop input zoom | 16px inputs |
 | Ungated `:hover` | `@media (hover: hover) and (pointer: fine)` |
-| Press feedback on `click` only | `:active` / `pointerdown` |
+| Press feedback on `click` only | `:active` / reversible `pointerdown` styling; the action stays on `click` |
 | `touchmove` + `preventDefault()` against bounce | `overscroll-behavior`, `ios.scrollEnabled: false` |
 | `ios.scrollEnabled: false` on a document-scrolling app | Leave it on; use `overscroll-behavior` |
 | `user-select: none` on `body` | Only on controls |
@@ -242,7 +242,7 @@ Drop `overscroll-behavior: none` if the app is a scrolling document where bounce
 | `theme-color` as the native status bar fix | `SystemBars.setStyle` + CSS header background |
 | Default white WebView background on a dark app | `backgroundColor` in `capacitor.config` |
 | User-agent or `getPlatform()` checks to detect touch | `(hover)` / `(pointer)` media queries |
-| Shipping with `server.url` left in config | Remove it before release builds |
+| Shipping with `server.url` or `server.cleartext` left in config | Remove both before release builds |
 | "Fixed" based on desktop emulation | Real device via live reload |
 
 ## Beyond the platform layer

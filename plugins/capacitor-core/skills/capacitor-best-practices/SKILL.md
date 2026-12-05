@@ -23,7 +23,7 @@ TRIGGER when:
 Do not use:
 - Security audit, secrets, storage, pinning, CSP -> `capacitor-security`; Xcode hardening -> `capacitor-ios-security-hardening`.
 - Bundle size, startup time, memory, bridge profiling -> `capacitor-performance`.
-- App feels like a website on the phone (tap flash, sticky hover, input zoom, bounce) -> `capacitor-native-feel`.
+- App feels like a website on the phone (tap flash, sticky hover, input zoom, bounce) -> `capacitor-native-feel` (ships in the `capacitor-ui` plugin; install that plugin if the skill is not available).
 - Unit/E2E test setup and plugin mocking -> `capacitor-testing`.
 - Crashes, white screen, native logs -> `debugging-capacitor`, `ios-android-logs`.
 - Major upgrades -> `capacitor-app-upgrades` (8 -> 9: `capacitor-app-upgrade-v8-to-v9`).
