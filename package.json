@@ -1,7 +1,7 @@
 {
   "name": "@capgo/capgo-skills",
   "version": "1.2.1",
-  "description": "62 agent skills for Capacitor mobile development",
+  "description": "63 agent skills for Capacitor mobile development",
   "keywords": [
     "capacitor",
     "tanstack-intent",
@@ -36,6 +36,7 @@
     "capacitor-best-practices",
     "capgo-release-workflows",
     "capgo-live-updates",
+    "capgo-ota-native-compatibility",
     "subscription-app-revenue",
     "capacitor-security",
     "capacitor-ios-security-hardening",

@@ -26,7 +26,7 @@ These skills are maintained by [Capgo](https://capgo.app/), the AI-ready platfor
 | Test | [capacitor-testing](./skills/capacitor-testing), [capacitor-ci-cd](./skills/capacitor-ci-cd) |
 | Security | [capacitor-security](./skills/capacitor-security), [capacitor-ios-security-hardening](./skills/capacitor-ios-security-hardening) |
 | Publish | [capacitor-app-store](./skills/capacitor-app-store), [capacitor-apple-review-preflight](./skills/capacitor-apple-review-preflight), [capgo-native-builds](./skills/capgo-native-builds) |
-| Live updates | [capgo-live-updates](./skills/capgo-live-updates), [capgo-release-management](./skills/capgo-release-management), [capgo-release-workflows](./skills/capgo-release-workflows) |
+| Live updates | [capgo-live-updates](./skills/capgo-live-updates), [capgo-ota-native-compatibility](./skills/capgo-ota-native-compatibility), [capgo-release-management](./skills/capgo-release-management), [capgo-release-workflows](./skills/capgo-release-workflows) |
 
 ## Use with AI Coding Agents
 
@@ -131,6 +131,7 @@ See [OpenAI submission instructions](https://developers.openai.com/plugins/deplo
 | [capacitor-plugins](./skills/capacitor-plugins) | Official Capacitor packages plus Capgo plugin recommendations |
 | [capacitor-best-practices](./skills/capacitor-best-practices) | Development best practices and patterns |
 | [capgo-live-updates](./skills/capgo-live-updates) | Deploy OTA updates instantly with Capgo |
+| [capgo-ota-native-compatibility](./skills/capgo-ota-native-compatibility) | Keep shipping live updates when native plugins are added, removed or upgraded |
 
 ### Growth & Revenue
 
@@ -283,6 +284,7 @@ Skills activate automatically when agents detect relevant tasks:
 - "Run a Capgo build" → capgo-native-builds
 - "Manage Capgo channels" → capgo-release-management
 - "Set up the full release workflow" → capgo-release-workflows
+- "Add a native plugin without a store release" → capgo-ota-native-compatibility
 - "Publish to App Store" → capacitor-app-store
 - "Run an Apple review preflight" → capacitor-apple-review-preflight
 - "Help me fix an App Store rejection for my Capacitor app" → capacitor-apple-review-preflight
