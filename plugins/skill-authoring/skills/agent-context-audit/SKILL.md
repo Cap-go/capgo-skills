@@ -21,7 +21,7 @@ Do not use when:
 
 ## Hard Rules
 
-1. **Enforce before you delete.** A rule is only removed from prose after a lint, type, test or CI check enforces it and that check fails on a deliberate violation.
+1. **Enforce before you delete enforceable rules.** A mechanically enforceable rule leaves the prose only after a lint, type, test or CI check enforces it and that check fails on a deliberate violation. Restating claims are deleted outright, and judgment claims are deleted when they fail the pre-registered prune rule (Phase 4).
 2. **Pre-register the prune rule** in a committed file before running any eval condition. Do not change it after seeing results.
 3. **Conditions differ only in the text under test.** Same base commit, same model, same tools, same task prompt, same budget.
 4. **Fresh, isolated replicates.** Each run starts in a clean checkout and a new session with no shared memory, cache or prior transcript.
@@ -105,7 +105,7 @@ Then:
 - **The system prompt counts too.** A file can influence the run without being opened if the harness injects it. Record what the harness injects for each condition.
 - **Task leakage.** Picking tasks whose solution is described in the docs under test inflates condition A. Prefer tasks whose solution is not written down anywhere.
 - **The judge prefers longer diffs.** Anchor the rubric on correctness, the probe tests and scope, and penalize unrelated changes.
-- **Convenient deletions.** A rule you "converted" without proving the check fails on a violation is not enforced. Keep the prose until it is.
+- **Convenient deletions.** An enforceable rule you "converted" without proving the check fails on a violation is not enforced. Keep its prose until it is.
 - **Cost.** 3 conditions × 3 replicates × up to 2 tasks is up to 18 agent runs plus judging. Confirm budget with the user before running.
 
 ## Verification
