@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "organization": "Capgo",
   "date": "October 2026",
   "abstract": "Set up and use Tailwind CSS v4 in Capacitor apps: CSS-first config with @import, @theme, @utility and @custom-variant, Vite/PostCSS plugins, v3 upgrade, WebView browser floor, safe-area and platform variants, dark mode, and touch-friendly patterns.",

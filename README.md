@@ -168,6 +168,12 @@ See [OpenAI submission instructions](https://developers.openai.com/plugins/deplo
 | [konsta-ui](./skills/konsta-ui) | Konsta UI for Tailwind |
 | [tailwind-capacitor](./skills/tailwind-capacitor) | Tailwind CSS for mobile |
 | [safe-area-handling](./skills/safe-area-handling) | Notch, Dynamic Island, home indicator |
+| [capgo-tailwind-ui](./skills/capgo-tailwind-ui) | Capgo Tailwind v4 component registry (shadcn-style, 87 components) for Vue, React, Angular |
+| [capgo-sheets](./skills/capgo-sheets) | Swipeable bottom sheets, drawers, dialogs with `@capgo/capacitor-sheets` |
+| [capgo-native-navigation](./skills/capgo-native-navigation) | Native Liquid Glass navbars and tab bars with `@capgo/capacitor-native-navigation` |
+| [capgo-pretty-toast](./skills/capgo-pretty-toast) | Native-first success/error/loading toasts with `@capgo/capacitor-pretty-toast` |
+| [capgo-transitions](./skills/capgo-transitions) | iOS/Android-style page transitions and swipe-back with `@capgo/capacitor-transitions` |
+| [capacitor-native-feel](./skills/capacitor-native-feel) | Remove the "website in a WebView" tells: sticky hover, tap flash, input zoom, bounce, long-press |
 | [capacitor-splash-screen](./skills/capacitor-splash-screen) | Splash screen configuration |
 | [capacitor-ios-resizability](./skills/capacitor-ios-resizability) | iPad multitasking, Stage Manager, foldable iPhone, multiple windows |
 

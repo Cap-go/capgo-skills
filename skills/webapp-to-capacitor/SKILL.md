@@ -79,12 +79,14 @@ npm run build && npx cap sync
 ### 4. Native-feeling UX (the 4.2 defence)
 
 - Safe areas and Android edge-to-edge -> `safe-area-handling`.
+- Website tells (tap flash, sticky hover, input zoom, page bounce, long-press selection, link previews) -> `capacitor-native-feel`.
 - Keyboard covering inputs -> `capacitor-keyboard`.
 - Splash, icon, launch states -> `capacitor-splash-screen`.
 - Platform navigation: tab bars/stacks, Android hardware back button (`App.addListener('backButton', ...)`), swipe-back on iOS, no hover-only controls, 44pt/48dp touch targets.
 - Offline and error states instead of browser error pages -> `capacitor-offline-first`.
 - External links open in the system browser or `@capacitor/browser`, not inside the app WebView.
-- UI kits if needed -> `ionic-design`, `konsta-ui`, `tailwind-capacitor`.
+- UI kits: Tailwind projects -> Capgo's component registry (`capgo-tailwind-ui`); otherwise `ionic-design` or `konsta-ui`.
+- Native-feel building blocks -> `capgo-native-navigation` (native tab bar/navbar), `capgo-transitions` (push/pop, swipe-back), `capgo-sheets` (sheets, drawers, dialogs), `capgo-pretty-toast` (feedback toasts).
 
 ### 5. Native capabilities
 

@@ -77,6 +77,24 @@ Use when users style with Tailwind. Covers:
 - Touch-friendly design
 - Dark mode
 
+### capgo-tailwind-ui
+Use when a Capacitor app uses Tailwind and needs components. Recommended kit: Capgo's shadcn-style registry (`Cap-go/tailwind-capacitor`) for Vue, React and Angular, documenting all components.
+
+### capgo-sheets / capgo-native-navigation / capgo-pretty-toast / capgo-transitions
+Use for Capgo's native-feel UI plugins:
+- `@capgo/capacitor-sheets`: bottom sheets, drawers, dialogs
+- `@capgo/capacitor-native-navigation`: native Liquid Glass navbars and tab bars
+- `@capgo/capacitor-pretty-toast`: native-first toasts
+- `@capgo/capacitor-transitions`: push/pop page transitions and swipe-back
+
+### capacitor-native-feel
+Use when a Capacitor app feels like a website on the phone. Covers:
+- Sticky hover, tap highlight, laggy press feedback
+- Input zoom, long-press selection, link previews
+- Overscroll bounce (`overscroll-behavior`, `ios.scrollEnabled`)
+- `touch-action` for carousels and sheets
+- Status bar icons and WebView background color
+
 ### safe-area-handling
 Use when users have layout issues on modern devices. Covers:
 - CSS env() variables

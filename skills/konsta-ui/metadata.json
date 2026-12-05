@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.2",
   "organization": "Capgo",
   "date": "October 2026",
   "abstract": "Build Capacitor app UI with Konsta UI v5 on Tailwind CSS v4: CSS-first setup, brand colors in @theme, App/KonstaProvider, iOS and Material themes, safe-area utilities, dark mode, and migration from konstaConfig.",

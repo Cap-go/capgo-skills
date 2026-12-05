@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "organization": "Capgo",
   "date": "October 2026",
   "abstract": "Review and setup guide for Capacitor 8.5/9 apps: capacitor.config hygiene and env-specific builds, version alignment across @capacitor/* and plugin majors, sync and generated-asset traps, plugin availability, permission and error-code patterns, iOS SPM and UIScene lifecycle, Android variables.gradle and R8, live update readiness, and a release checklist that routes deep topics to sibling skills.",

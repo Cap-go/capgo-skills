@@ -184,6 +184,10 @@ Collect:
 
 Then choose one change per cycle: onboarding, activation, paywall copy, price, feature limit, reminder, or retention loop.
 
+## Product Vocabulary
+
+Load [references/product-vocabulary.md](references/product-vocabulary.md) when defining the aha moment, activation, retention, or core loop, or when the user asks about streaks, defaults, and other engagement patterns. It also says which behavioral patterns are acceptable and which become dark patterns.
+
 ## Output Contract
 
 When asked for a revenue plan, return:

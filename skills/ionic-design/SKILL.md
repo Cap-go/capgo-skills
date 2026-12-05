@@ -19,6 +19,7 @@ Do not use:
 - Tailwind v4 install / config: `tailwind-capacitor`
 - Notch / system bar padding outside Ionic: `safe-area-handling`
 - Keyboard covering inputs: `capacitor-keyboard` (Ionic apps use `resize: 'ionic'`)
+- Custom CSS that still feels like a website (tap flash, sticky hover, long-press selection): `capacitor-native-feel`
 - Leaving Appflow / Ionic Enterprise plugins: `ionic-appflow-migration`, `ionic-enterprise-sdk-migration`
 
 ## Versions (October 2026)

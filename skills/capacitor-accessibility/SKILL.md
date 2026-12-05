@@ -39,7 +39,7 @@ Use a user-selected test device and local web build. Prefer the project-installe
    - Or `TextZoom.getPreferred()` then `TextZoom.set({ value })` from `@capacitor/text-zoom` on launch and on `resume`. On iPad this requires `ios.preferredContentMode: 'mobile'` in `capacitor.config.*`.
    Pick one, not both, or text scales twice.
 2. **Android font scale applies automatically.** Android WebView scales text with the system font size, so fixed-height containers, `line-clamp`, and absolute layouts overflow at 200%. Test with `adb shell settings put system font_scale 2.0` and design for reflow (WCAG 1.4.4, 1.4.10).
-3. **Pinch zoom.** `zoomEnabled` defaults to `false` and many templates ship `user-scalable=no`. Users can still scale text via traps 1/2; if you rely on zoom instead, set `zoomEnabled: true` and drop `user-scalable=no`.
+3. **Pinch zoom stays off.** `zoomEnabled` defaults to `false`; keep it that way. Pinch-zooming the whole app is not native behavior and breaks fixed headers, tab bars, and gestures. Low-vision support comes from text scaling (traps 1/2): honor Dynamic Type and Android font scale and make layouts reflow. `user-scalable=no` in the native shell's viewport is acceptable.
 4. **SPA navigation is silent.** Route changes do not trigger a page-load announcement. After navigation set `document.title`, move focus to the main heading (`<h1 tabindex="-1">`), or update a polite live region. Do not use `ScreenReader.speak` as the primary mechanism: it only speaks when a screen reader is active and bypasses the user's verbosity settings.
 5. **Native views under or over the WebView.** `@capacitor/google-maps` renders a native map behind a transparent WebView region; camera preview plugins do the same. The screen reader sees the WebView, not the native view. Provide an accessible alternative (list of markers, text summary, capture button with label) in HTML.
 6. **Native plugin UI.** Dialogs, action sheets, share sheets, pickers from official plugins are native and accessible by default; custom native screens in your own plugins need `accessibilityLabel`/`contentDescription` (see `references/native.md`).
@@ -53,7 +53,7 @@ Use a user-selected test device and local web build. Prefer the project-installe
 - axe: zero critical/serious violations on each audited route.
 - VoiceOver (iOS) and TalkBack (Android): every control has a spoken name, role, and state; swipe order follows visual order; route change is announced or focus moves to heading.
 - Largest text: `xcrun simctl ui booted content_size accessibility-extra-extra-extra-large` and `adb shell settings put system font_scale 2.0`; no clipped or overlapping text, no horizontal scroll on body.
-- Grep: `grep -rnE "user-scalable=no|maximum-scale=1" index.html src/` and `grep -rn "outline: *none\|outline: *0" src/` (each must have a `:focus-visible` replacement).
+- Grep: `grep -rn "zoomEnabled" capacitor.config.*` (must be unset or `false`), `grep -rnE "font-size: *[0-9]+px" src/` on body text (prefer `rem`), and `grep -rn "outline: *none\|outline: *0" src/` (each must have a `:focus-visible` replacement).
 - Reset after testing: `adb shell settings put system font_scale 1.0`, `xcrun simctl ui booted content_size large`.
 
 ## Error Handling

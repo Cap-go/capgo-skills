@@ -20,6 +20,7 @@ Do not use:
 - Tailwind plugin/utility setup: `tailwind-capacitor`
 - iOS scene sizing, `UIScreen.main`, multi-window: `capacitor-ios-resizability`
 - Splash screen colors: `capacitor-splash-screen`
+- Sticky hover, tap flash, input zoom, bounce, long-press callouts: `capacitor-native-feel`
 
 ## Facts that drive every decision
 

@@ -23,6 +23,7 @@ TRIGGER when:
 Do not use:
 - Security audit, secrets, storage, pinning, CSP -> `capacitor-security`; Xcode hardening -> `capacitor-ios-security-hardening`.
 - Bundle size, startup time, memory, bridge profiling -> `capacitor-performance`.
+- App feels like a website on the phone (tap flash, sticky hover, input zoom, bounce) -> `capacitor-native-feel` (ships in the `capacitor-ui` plugin; install that plugin if the skill is not available).
 - Unit/E2E test setup and plugin mocking -> `capacitor-testing`.
 - Crashes, white screen, native logs -> `debugging-capacitor`, `ios-android-logs`.
 - Major upgrades -> `capacitor-app-upgrades` (8 -> 9: `capacitor-app-upgrade-v8-to-v9`).
@@ -81,6 +82,7 @@ Only load a reference when its topic is in play.
 | [references/plugins.md](references/plugins.md) | Plugin install/sync, availability checks, permissions, error codes, web fallbacks, lazy loading, mocking |
 | [references/native-projects.md](references/native-projects.md) | iOS SPM vs CocoaPods, UIScene, deployment targets; Android `variables.gradle`, R8, Capacitor 9 Gradle changes |
 | [references/release-checklist.md](references/release-checklist.md) | Preparing a release build or reviewing release readiness |
+| [references/engineering-vocabulary.md](references/engineering-vocabulary.md) | Writing or reviewing retries, offline queues, purchases, plugin wrappers, tests, or rollouts; naming the property you need (idempotent, seam, blast radius, backoff with jitter) |
 
 ## Verification
 
