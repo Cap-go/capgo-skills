@@ -363,7 +363,9 @@ async function reposFromExistingIndex() {
   try {
     text = await readFile(CATALOG_PATH, 'utf8');
   } catch {
-    text = await readFile(INDEX_PATH, 'utf8');
+    // Repository links live in the part files; the table of contents only lists packages.
+    const parts = (await readdir(OUT_DIR)).filter((name) => SHARD_PATTERN.test(name)).sort();
+    text = (await Promise.all(parts.map((name) => readFile(path.join(OUT_DIR, name), 'utf8')))).join('\n');
   }
   const names = [
     ...text.matchAll(new RegExp(`github\\.com/${ORG}/(capacitor-[^)\\s|]+|cordova-updater)`, 'g')),
@@ -396,6 +398,10 @@ async function discoverPluginRepos() {
 async function main() {
   const discoveryErrors = [];
   const pluginRepos = await discoverPluginRepos();
+  if (pluginRepos.length === 0) {
+    console.error('No plugin repositories found; keeping the existing catalog and index.');
+    process.exit(1);
+  }
 
   const allPackages = [];
   await mapPool(pluginRepos, 4, async ({ name: repo, branch }) => {
