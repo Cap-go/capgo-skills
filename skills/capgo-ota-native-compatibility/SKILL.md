@@ -94,7 +94,7 @@ export function hasNativeMethod(plugin: string, method: string): boolean {
 
 ### Step 4: Gate on native plugin version when behavior changed
 
-Most Capgo plugins expose `getPluginVersion()`, which returns the **native** version compiled into the binary, not the npm version bundled in JS:
+Every Capgo plugin (`@capgo/*`) exposes `getPluginVersion()`, which returns the **native** version compiled into the binary, not the npm version bundled in JS. A few plugins added it only in their December 2026 releases, so binaries built with older versions of those plugins do not have it:
 
 ```ts
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
