@@ -34,7 +34,7 @@ function summarizeSkillChange(d) {
   if (DEEP_REF.has(d.repo)) {
     parts.push('Added or updated `capacitor-plugins/references/capgo-' + d.repo.replace(/^capacitor-/, '') + '.md`');
   }
-  parts.push('Full API and version block in `capgo-plugin-index.md`');
+  parts.push('Full API and version block in the `capgo-plugin-index-part-*.md` file listed in `capgo-plugin-index.md`');
   if (!d.hasApiChange) {
     parts.push('No `definitions.ts` delta between reviewed tags');
     return parts.join('; ');

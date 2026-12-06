@@ -12,8 +12,8 @@
     {
       "name": "capgo-cloud",
       "source": "./plugins/capgo-cloud",
-      "description": "Capgo cloud skills for CLI usage, live updates, hosted native builds, release management, and organization workflows.",
-      "version": "1.0.0",
+      "description": "Capgo cloud skills for CLI usage, live updates, OTA-safe native plugin changes, hosted native builds, release management, and organization workflows.",
+      "version": "1.1.0",
       "author": {
         "name": "Capgo",
         "email": "support@capgo.app"

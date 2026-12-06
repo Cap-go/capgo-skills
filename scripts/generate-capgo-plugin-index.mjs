@@ -1,7 +1,7 @@
 /**
  * Build Capgo plugin catalog and index Markdown from Cap-go GitHub repositories.
  */
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, rm, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import {
   configKeyFromPackage,
@@ -11,6 +11,7 @@ import {
   loadApiSources,
 } from './lib/parse-definitions.mjs';
 import { classifyRawHttpStatus, findCachedDiff } from './lib/fetch-results.mjs';
+import { buildIndexShards, SHARD_PATTERN } from './lib/plugin-index-shards.mjs';
 
 const ORG = 'Cap-go';
 const ROOT = process.cwd();
@@ -362,7 +363,9 @@ async function reposFromExistingIndex() {
   try {
     text = await readFile(CATALOG_PATH, 'utf8');
   } catch {
-    text = await readFile(INDEX_PATH, 'utf8');
+    // Repository links live in the part files; the table of contents only lists packages.
+    const parts = (await readdir(OUT_DIR)).filter((name) => SHARD_PATTERN.test(name)).sort();
+    text = (await Promise.all(parts.map((name) => readFile(path.join(OUT_DIR, name), 'utf8')))).join('\n');
   }
   const names = [
     ...text.matchAll(new RegExp(`github\\.com/${ORG}/(capacitor-[^)\\s|]+|cordova-updater)`, 'g')),
@@ -395,6 +398,10 @@ async function discoverPluginRepos() {
 async function main() {
   const discoveryErrors = [];
   const pluginRepos = await discoverPluginRepos();
+  if (pluginRepos.length === 0) {
+    console.error('No plugin repositories found; keeping the existing catalog and index.');
+    process.exit(1);
+  }
 
   const allPackages = [];
   await mapPool(pluginRepos, 4, async ({ name: repo, branch }) => {
@@ -448,7 +455,7 @@ async function main() {
 
 Complete catalog of canonical Capgo Capacitor plugin packages from the [Cap-go](https://github.com/Cap-go) GitHub organization and [capgo.app/plugins](https://capgo.app/plugins/). Excludes archived repositories.
 
-For install commands, platforms, key API methods, and documentation links, use \`capgo-plugin-index.md\` in this folder.
+For install commands, platforms, key API methods, and documentation links, use \`capgo-plugin-index.md\` in this folder (it points to the part file holding each package).
 
 \`\`\`bash
 npm install <exact-package-name>
@@ -472,21 +479,29 @@ Facts come from each repository \`package.json\` and TypeScript API sources (pri
 
 Total packages: ${enriched.length} (generated ${generatedAt})
 
+Details are split into part files so each one can be read in a single request. Find the package below, then open its part.
+
 ## Plugins
 
 `;
 
-  const indexBody = enriched.map((e) => formatIndexEntry(e, diffs)).join('\n');
-  const index = `${indexHeader}${indexBody}`;
+  const { index, shards } = buildIndexShards({
+    intro: indexHeader,
+    entries: enriched.map((e) => ({ title: e.title, pkgName: e.pkg.name, text: formatIndexEntry(e, diffs) })),
+  });
 
   await mkdir(OUT_DIR, { recursive: true });
-  await writeFile(CATALOG_PATH, catalog);
-  await writeFile(INDEX_PATH, index);
   await mkdir(MIRROR_DIR, { recursive: true });
-  await writeFile(path.join(MIRROR_DIR, 'capgo-plugin-catalog.md'), catalog);
-  await writeFile(path.join(MIRROR_DIR, 'capgo-plugin-index.md'), index);
+  for (const dir of [OUT_DIR, MIRROR_DIR]) {
+    for (const name of await readdir(dir)) {
+      if (SHARD_PATTERN.test(name)) await rm(path.join(dir, name));
+    }
+    await writeFile(path.join(dir, 'capgo-plugin-catalog.md'), catalog);
+    await writeFile(path.join(dir, 'capgo-plugin-index.md'), index);
+    for (const shard of shards) await writeFile(path.join(dir, shard.name), shard.content);
+  }
 
-  console.log(`Wrote ${enriched.length} plugins to ${INDEX_PATH}`);
+  console.log(`Wrote ${enriched.length} plugins to ${INDEX_PATH} and ${shards.length} part files`);
   console.log(`heapUsedMB ${Math.round(process.memoryUsage().heapUsed / 1024 / 1024)}`);
 }
 

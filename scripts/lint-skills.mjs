@@ -5,6 +5,7 @@ import { parse as parseYaml } from 'yaml';
 import { buildAgentManifests } from './agent-manifests.mjs';
 
 const root = process.cwd();
+const MAX_SKILL_FILE_BYTES = 60_000;
 const skillsDir = path.join(root, 'skills');
 
 function extractFrontmatterBlock(text) {
@@ -232,6 +233,14 @@ async function main() {
   const errors = [];
 
   for (const skillName of skillDirs) {
+    // Hosted MCP servers return one skill file per tool call, capped at 100,000 JSON characters.
+    for (const file of await listFiles(path.join(skillsDir, skillName))) {
+      const { size } = await lstat(path.join(skillsDir, skillName, file));
+      if (size > MAX_SKILL_FILE_BYTES) {
+        errors.push(`${skillName}: ${file} is ${size} bytes; split it into files of at most ${MAX_SKILL_FILE_BYTES} bytes`);
+      }
+    }
+
     const skillPath = path.join(skillsDir, skillName, 'SKILL.md');
     const metadataPath = path.join(skillsDir, skillName, 'metadata.json');
     let content;

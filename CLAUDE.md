@@ -21,6 +21,13 @@ Use when users want to deploy updates without app store review. Covers:
 - Channels for staged rollouts
 - CI/CD integration
 
+### capgo-ota-native-compatibility
+Use when a native plugin is added, removed, or upgraded and the app must keep receiving live updates. Covers:
+- Runtime guards (`Capacitor.isPluginAvailable`, native method headers)
+- Native plugin version gates (`getPluginVersion`, `getBuiltinVersion`)
+- `--accept-incompatible` only for guarded bundles
+- Verification on the previous store binary
+
 ### capawesome-live-update-migration
 Use when users want to migrate from Capawesome Cloud live updates to Capgo Updater. Covers:
 - Package swap to `@capgo/capacitor-updater`

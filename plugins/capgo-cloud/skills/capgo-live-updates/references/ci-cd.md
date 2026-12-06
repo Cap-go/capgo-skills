@@ -76,7 +76,7 @@ Or use `npx @capgo/cli@latest build needed com.example.app --channel production`
 | Flag | Why |
 | --- | --- |
 | `--fail-on-incompatible` | Exit non-zero instead of shipping a bundle that native code cannot run |
-| `--accept-incompatible` | Mismatch is intentional (the JS guards missing plugins). Warns and continues |
+| `--accept-incompatible` | Mismatch is intentional (the JS guards missing plugins, see `capgo-ota-native-compatibility`). Warns and continues |
 | `--auto-min-update-version` | Records the native baseline for the `metadata` strategy |
 | `--version-exists-ok` | Re-runs and monorepos do not fail on an existing version |
 | `--auto-bump patch` | Picks the next free version (not with `--bundle`) |
