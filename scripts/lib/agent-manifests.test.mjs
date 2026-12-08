@@ -35,3 +35,9 @@ test('only Capgo Cloud bundles the hosted MCP, preserving skills-only plugin sco
   assert.equal(mcpServers.capgo.url, 'https://api.capgo.app/mcp');
   assert.equal(mcpServers.capgo.extensions['com.openai'].auth.type, 'oauth');
 });
+
+test('the repo root .mcp.json exposes the hosted Capgo MCP', async () => {
+  const files = await buildAgentManifests(root);
+  const { mcpServers } = JSON.parse(files['.mcp.json']);
+  assert.deepEqual(mcpServers, { capgo: { url: 'https://api.capgo.app/mcp' } });
+});
