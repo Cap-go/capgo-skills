@@ -95,7 +95,7 @@ export async function buildAgentManifests(root) {
   // Root .mcp.json lets directories that scan the repo root (for example cursor.directory) find the hosted MCP.
   files['.mcp.json'] = json({
     mcpServers: {
-      capgo: { url: OPENAI_MCP['capgo-cloud'].capgo.url },
+      capgo: { type: 'http', url: OPENAI_MCP['capgo-cloud'].capgo.url },
     },
   });
 
