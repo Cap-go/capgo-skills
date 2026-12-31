@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "capgo": {
+      "type": "http",
+      "url": "https://api.capgo.app/mcp"
+    }
+  }
+}
